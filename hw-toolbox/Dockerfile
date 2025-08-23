@@ -29,7 +29,8 @@ RUN dnf install -y \
 	screen \
 	sysstat \
 	tmux \
-        bind-utils \
-        ;
+  bind-utils \
+  lvm2 \
+  ;
 
 RUN dnf clean all
