@@ -1,0 +1,15 @@
+[env]
+_.file = ".env"
+PLATFORMS = "linux/amd64,linux/arm64"
+
+[tasks.build]
+description = "Build and push a multi-arch image to the registry"
+usage = 'arg "<image>" help="Image directory to build, e.g. rustup-toolbox"'
+run = '''
+docker buildx build "${usage_image}" \
+  --platform "${PLATFORMS}" \
+  --build-arg FEDORA_VERSION="${FEDORA_VERSION}" \
+  --build-arg TAG="${TAG}" \
+  --tag "${REGISTRY}/${usage_image}:${TAG}" \
+  --push
+'''

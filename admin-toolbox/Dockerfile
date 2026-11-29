@@ -1,5 +1,6 @@
 ARG FEDORA_VERSION
-FROM trow.laurel.lagrange-automation.io/rustup-toolbox:$FEDORA_VERSION AS rustup
+ARG TAG
+FROM trow.laurel.lagrange-automation.io/rustup-toolbox:$TAG AS rustup
 
 RUN dnf install -y cmake
 
