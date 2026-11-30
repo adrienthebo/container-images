@@ -13,5 +13,10 @@ docker buildx build "${usage_image}" \
   --build-arg FEDORA_VERSION="${FEDORA_VERSION}" \
   --build-arg TAG="${TAG}" \
   --tag "${REGISTRY}/${usage_image}:${TAG}" \
+  --tag "${REGISTRY}/${usage_image}:${FEDORA_VERSION}" \
+  --tag "${REGISTRY}/${usage_image}:latest" \
   --push
 '''
+
+[tools]
+oras = "1.4.0"
